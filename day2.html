@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day 2 - Christmas Letter</title>
+
+    <!-- Handwritten font -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(135deg, #0f3d2e, #b11226);
+            overflow-x: hidden;
+            padding: 40px 0;
+            perspective: 1000px; /* for 3D tilt effect */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* LETTER PAPER */
+        .paper {
+            width: 65%;
+            max-width: 720px;
+            min-height: 800px;
+            padding: 60px;
+            background-image: url("paper1.png");
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 60px rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease;
+        }
+
+        .paper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            text-align: center;
+            color: #7a0000;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2b2b2b;
+            white-space: pre-line;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        p:nth-of-type(1) { animation-delay: 0.3s; }
+        p:nth-of-type(2) { animation-delay: 0.6s; }
+        p:nth-of-type(3) { animation-delay: 0.9s; }
+        p:nth-of-type(4) { animation-delay: 1.2s; }
+        p:nth-of-type(5) { animation-delay: 1.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 40px;
+            text-align: center;
+            text-decoration: none;
+            color: #7a0000;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 6px 12px;
+            border: 1px solid #7a0000;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #7a0000;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .decor {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .paper {
+                width: 85%;
+                padding: 40px;
+                min-height: 700px;
+            }
+        }
+
+        /* Snowflake styles */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 12px;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear infinite, twinkle 2s infinite alternate;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Floating stars */
+        .star {
+            position: absolute;
+            color: gold;
+            font-size: 16px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+<script>
+    // Snowflakes
+    const snowCount = 50;
+    for (let i = 0; i < snowCount; i++) {
+        const snow = document.createElement('div');
+        snow.classList.add('snowflake');
+        snow.innerText = '❄';
+        snow.style.left = Math.random() * window.innerWidth + 'px';
+        snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        snow.style.opacity = Math.random();
+        document.body.appendChild(snow);
+    }
+
+    // Floating stars inside paper
+    const paper = document.querySelector('.paper');
+    for (let i = 0; i < 5; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.innerText = '⭐';
+        star.style.left = Math.random() * 80 + '%';
+        star.style.top = Math.random() * 70 + '%';
+        star.style.fontSize = (Math.random() * 10 + 16) + 'px';
+        star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        paper.appendChild(star);
+    }
+
+    // Mouse tilt effect on paper
+    const paperDiv = document.querySelector('.paper');
+    document.addEventListener('mousemove', e => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 10;
+        const y = (e.clientY / window.innerHeight - 0.5) * 10;
+        paperDiv.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+</script>
+
+<div class="container">
+    <div class="paper">
+        <div class="content">
+            <div class="decor">🎄✨</div>
+            <h2>Day 2</h2>
+
+            <p>
+My Dearest [Name],<br><br>
+Hi kang, it’s the 2nd day of Christmas!! I wish you the best Christmas. I just hope na tayo pa habang binabasa mo ’to. We almost broke up today after mo sabihin sa’kin na lalayo ka na, and it really hurt me. I know na ’yon lang ang naiisip mo at that time dahil sa mga nangyayari, but I hope you always remember how much I love you—that I stay and keep fighting no matter what happens.            </p>
+            <p>
+I know I’ve said a lot of bad things to you—mga sumbat, galit, and all that. Pero habang sinasabi ko ’yon sa’yo, ikaw lang talaga ang kailangan ko sa mga oras na ’yon. Nasaktan ako nung pinili mong umalis at iwan ako habang pareho tayong nasasaktan, because I never did that to you. It hurt me, but I understand you.            </p>
+            <p>
+Sana sa mga panahong nagkakalabuan tayo, maaalala mo kung paano tayo nagsimula—kung paano kahit sa maliliit na bagay, pinili nating alagaan ang isa’t isa. We’re not perfect, and we’ll never be, pero love was never about perfection. It’s about choosing each other over and over, even on the hard days. Kasi in the end, hindi sinusukat ng happiness lang ang tibay ng pagmamahalan, kundi yung kakayahan nating bumangon kahit ilang beses tayong madapa. So if the time comes na parang nagiging malabo ang lahat, I hope we still choose us—because having you and holding on to us will always matter more than the storms we face.            </p>
+            <p>
+I just want you to know that no matter how hard it gets, I will always stay. I will always choose you, and I won’t get tired of understanding and loving you. I love you, kang.            </p>
+            <p>
+With all my heart,<br>[geon]
+            </p>
+
+            <a href="index.html">← Back to main page</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

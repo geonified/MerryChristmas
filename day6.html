@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day 6 - Christmas Letter</title>
+
+    <!-- Handwritten font -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(135deg, #0f3d2e, #b11226);
+            overflow-x: hidden;
+            padding: 40px 0;
+            perspective: 1000px; /* for 3D tilt effect */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* LETTER PAPER */
+        .paper {
+            width: 65%;
+            max-width: 720px;
+            min-height: 800px;
+            padding: 60px;
+            background-image: url("paper1.png");
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 60px rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease;
+        }
+
+        .paper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            text-align: center;
+            color: #7a0000;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2b2b2b;
+            white-space: pre-line;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        p:nth-of-type(1) { animation-delay: 0.3s; }
+        p:nth-of-type(2) { animation-delay: 0.6s; }
+        p:nth-of-type(3) { animation-delay: 0.9s; }
+        p:nth-of-type(4) { animation-delay: 1.2s; }
+        p:nth-of-type(5) { animation-delay: 1.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 40px;
+            text-align: center;
+            text-decoration: none;
+            color: #7a0000;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 6px 12px;
+            border: 1px solid #7a0000;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #7a0000;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .decor {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .paper {
+                width: 85%;
+                padding: 40px;
+                min-height: 700px;
+            }
+        }
+
+        /* Snowflake styles */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 12px;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear infinite, twinkle 2s infinite alternate;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Floating stars */
+        .star {
+            position: absolute;
+            color: gold;
+            font-size: 16px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+<script>
+    // Snowflakes
+    const snowCount = 50;
+    for (let i = 0; i < snowCount; i++) {
+        const snow = document.createElement('div');
+        snow.classList.add('snowflake');
+        snow.innerText = '❄';
+        snow.style.left = Math.random() * window.innerWidth + 'px';
+        snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        snow.style.opacity = Math.random();
+        document.body.appendChild(snow);
+    }
+
+    // Floating stars inside paper
+    const paper = document.querySelector('.paper');
+    for (let i = 0; i < 5; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.innerText = '⭐';
+        star.style.left = Math.random() * 80 + '%';
+        star.style.top = Math.random() * 70 + '%';
+        star.style.fontSize = (Math.random() * 10 + 16) + 'px';
+        star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        paper.appendChild(star);
+    }
+
+    // Mouse tilt effect on paper
+    const paperDiv = document.querySelector('.paper');
+    document.addEventListener('mousemove', e => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 10;
+        const y = (e.clientY / window.innerHeight - 0.5) * 10;
+        paperDiv.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+</script>
+
+<div class="container">
+    <div class="paper">
+        <div class="content">
+            <div class="decor">🎄✨</div>
+            <h2>Day 6</h2>
+
+            <p>
+My Dearest [Name],<br><br>
+I really don’t know what to write in this letter since we really didn’t talk that much today. I tried to talk to you tonight to fix things, but sadly it didn’t end well. All I got from you was “idk” and “ewan,” which is fine, and I understand it naman. I built up my courage and asked you those questions that I’ve been holding in since natatakot and gulo na talaga ako, but it felt like okay lang sayo and lahat and hindi ka masyadong bothered. Since nung kinakausap kita, I really didn’t get anything from you besides dun sa “idk.” I’m not mad, I’m just sad na bakit ganun, especially dun sa sinabi mo na baka maging ganito na tayo hanggang Christmas and New Year, but I hope not.
+            </p>
+            <p>
+I hope that by the time you’re reading this, bati na tayo, though I have my worries if tayo pa ba habang binabasa mo ’to, or I’m not sure if mabibigay ko pa ba sa’yo tong mga letters na sinulat ko.
+            </p>
+            <p>
+I’m not mad that you’re going out with your friends, I’m just a little sad how you can make time and plans with them, while when I’m the one asking, all I get is that you’re busy or ayaw mo. I understand, but it shatters me every time I think about that.            </p>
+            <p>
+I know that you have your worries about whether you’re the right girl for me or not, if you should leave me or not. I know that you’re stuck there because you’re overwhelmed and naguguluhan, but I promise you na hindi ganun ang minemean ng love ko for you. I just want to show you that you’re worth something, to show you what true love is, to show you that you’re still lovable no matter how hard it gets. I want to make you feel special, spend time together, laugh and make memories together, grow together just like we talked about, learn about life, go through tough times together, be your home, and make you feel special—because I genuinely love you, and you deserve a genuine love. I’m all yours, because you mean the world to me 🙂            </p>
+            <p>
+Merry Christmas, kang. I love you.
+            </p>
+            <p>
+With deepest affection,<br>[bela's dad]
+            </p>
+
+            <a href="index.html">← Back to main page</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
